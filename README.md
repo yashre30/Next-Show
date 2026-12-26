@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Concert Graph: artist recommendations by hops
 
 A small full-stack project. The backend builds a graph of artists (edges = shared genre or shared listener) and runs BFS to find artists within N hops of a favorite. The React frontend shows the results grouped by hop distance.
@@ -95,4 +94,3 @@ The artists, genres, and listener IDs are made up for demonstration. The results
 - Load artist data from a database or a music API (Spotify, Last.fm)
 - Show upcoming concerts from a ticketing API (Ticketmaster, Bandsintown)
 - Add unit tests for the BFS logic
->>>>>>> 96592a05a1e6ac17bc4188bc39204760f955ad86
