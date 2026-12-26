@@ -1,0 +1,172 @@
+/* Palette: night-ink background, bone text, a single amber signal color */
+:root {
+  --ink: #0f1a24;
+  --ink-raised: #162431;
+  --line: #2b3a48;
+  --bone: #ece5d3;
+  --muted: #8a97a6;
+  --signal: #e9a23b;
+  --danger: #e07a6a;
+
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  color-scheme: dark;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 6rem;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6vw, 3.6rem);
+  line-height: 1.05;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  color: var(--muted);
+  max-width: 34rem;
+  margin: 0 0 3rem;
+}
+
+.controls {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .controls { grid-template-columns: 1fr 1fr; }
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.field select {
+  appearance: none;
+  background: var(--ink-raised);
+  color: var(--bone);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.field output {
+  color: var(--bone);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.field input[type='range'] {
+  accent-color: var(--signal);
+  width: 100%;
+}
+
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.muted { color: var(--muted); }
+.error { color: var(--danger); }
+
+/* The rail: hop rings hang off one vertical line, so distance reads as depth */
+.rail {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.75rem;
+  border-left: 1px solid var(--line);
+}
+
+.ring {
+  position: relative;
+  padding-bottom: 2.5rem;
+}
+
+.ring::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.75rem - 5px);
+  top: 0.55rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--signal);
+}
+
+.ring h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.35rem;
+  margin: 0 0 0.9rem;
+}
+
+.hop-number {
+  color: var(--signal);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.ring ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.card {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.75rem 1rem;
+  background: var(--ink-raised);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.card .name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.card .reason {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
