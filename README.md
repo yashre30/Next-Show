@@ -1,5 +1,4 @@
 # Next-Show
-# Next Show
 
 Find artists close to your favorite, and the shows they play nearby.
 
